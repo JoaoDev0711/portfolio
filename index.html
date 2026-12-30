@@ -1,82 +1,217 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="pt-BR">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <title>joao.dev — Portfolio</title>
-    <meta name="description" content="Portfolio pessoal — estilo cinematográfico" />
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;700;900&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="styles.css" />
-  </head>
-  <body class="is-loading">
-    <!-- Cabeçalho do site e navegação principal -->
-    <header class="site-header">
-      <div class="container header-inner">
-        <div class="brand"><span class="dot"></span>Joao<span class="dev">.dev</span></div>
-        <button class="menu-toggle" aria-label="Abrir menu" aria-expanded="false"><span></span><span></span><span></span></button>
-        <nav class="site-nav">
-          <a href="index.html" class="nav-link">Início</a>
-          <a href="projetos.html" class="nav-link">Projetos</a>
-          <a href="sobre.html" class="nav-link">Sobre</a>
-          <a href="contato.html" class="nav-link">Contato</a>
-        </nav>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>João Rodrigues | Sites, sistemas web e integrações</title>
+  <meta name="description" content="Conheça os projetos de João Rodrigues, desenvolvedor full-stack. Converse sobre um site, um sistema web ou uma integração para seu negócio.">
+  <meta name="theme-color" content="#05080f">
+  <link rel="icon" href="assets/jr.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
+  <script src="contato.js" defer></script>
+  <script src="movimento.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#conteudo">Pular para o conteúdo</a>
+  <svg class="icons" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="up" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+    <symbol id="down" viewBox="0 0 24 24"><path d="M12 3v17M5 13l7 7 7-7"/></symbol>
+    <symbol id="zoom" viewBox="0 0 24 24"><circle cx="10" cy="10" r="6.5"/><path d="m15 15 6 6M7.5 10h5M10 7.5v5"/></symbol>
+  </svg>
+  <header class="site-header">
+    <div class="wrap bar">
+      <a class="logo" href="#inicio" aria-label="João.dev, início"><svg class="mark" aria-hidden="true" viewBox="0 0 52 38" fill="currentColor"><path d="M16 0h11L14 29Q10 38 0 37l4-10q3 0 4-4Z"/><path d="M30 0h13q12 0 7 12-3 9-11 10l5 15H33l-5-16-7 16H11zm7 9-3 6h4q4 0 4-4 0-2-5-2"/></svg>João<span>.dev</span></a>
+      <div class="controls">
+        <button class="motion" type="button" hidden aria-label="Pausar animações" title="Pausar animações">
+          <svg aria-hidden="true" viewBox="0 0 24 24"><path class="pause" d="M6 4h4v16H6zM14 4h4v16h-4z"/><path class="play" d="M6 3l14 9-14 9z"/></svg>
+        </button>
+        <a class="talk" href="#contato">Contato <svg class="arrow" aria-hidden="true"><use href="#up"/></svg></a>
       </div>
-    </header>
-
-    <!-- Conteúdo principal -->
-    <main>
-      <!-- Seção principal: nome, subtítulo e correia de tecnologias -->
-      <section id="home" class="hero">
-        <div class="hero-inner">
-          <div class="badge">Disponível para novos projetos</div>
-          <h1 class="name"><span>João</span><span>Rodrigues</span></h1>
-          <p class="subtitle">Desenvolvendo seus projetos em:  <span id="typed" aria-live="polite"></span></p>
-          <div class="ctas">
-            <a class="btn primary" href="projetos.html">Ver projetos</a>
-            <a class="btn outline" href="sobre.html">Sobre</a>
-          </div>
-
-          <div class="kpis">
-            <div class="kpi"><strong>6</strong><span>Linguagens</span></div>
-            <div class="kpi"><strong>4</strong><span>Projetos Principais</span></div>
-            <div class="kpi"><strong>4</strong><span>Projetos Concluídos</span></div>
-            <div class="kpi"><strong>1</strong><span>Projetos em andamento</span></div>
-          </div>
-
-          <div class="tech-belt hero-belt">
-            <div class="belt">
-              <span>C#</span>
-              <span>C++</span>
-              <span>Frontend</span>
-              <span>JavaScript</span>
-              <span>FastAPI</span>
-              <span>SQL</span>
-              <span>C</span>
-              <span>BackEnd</span>
-            </div>
-          </div>
-
-        </div>
-      </section>
-
-      <!-- Seção de resumo -->
-      <section class="section summary">
-        <div class="container">
-          <h2 class="section-title">Resumo</h2>
-          <p class="subtitle">João Rodrigues (jdev) — desenvolvedor full‑stack com foco em back-end e integração. Trabalho com linguagens e frameworks modernos, entregando sistemas escaláveis e produtos digitais.</p>
-        </div>
-      </section>
-    </main>
-
-    <!-- Overlay lightbox para imagens da galeria -->
-    <div id="siteLightbox" class="lightbox" hidden>
-      <button class="lb-close" aria-label="Fechar">✕</button>
-      <button class="lb-prev" aria-label="Anterior">‹</button>
-      <img class="lb-img" src="" alt="" />
-      <button class="lb-next" aria-label="Próximo">›</button>
+      <button class="menu" type="button" aria-label="Abrir menu" aria-controls="links" aria-expanded="false" hidden><span></span><span></span></button>
+      <nav id="links" aria-label="Navegação principal">
+        <a href="#inicio" aria-current="location">Início</a>
+        <a href="#servicos">Serviços</a>
+        <a href="#projetos">Projetos</a>
+        <a href="#sobre">Sobre</a>
+      </nav>
     </div>
+  </header>
+  <main id="conteudo" tabindex="-1">
+    <section id="inicio" tabindex="-1" aria-labelledby="nome">
+      <div class="wrap intro">
+        <div class="lead">
+          <p class="eyebrow">Desenvolvedor full-stack</p>
+          <h1 id="nome">João <span>Rodrigues<span class="point">.</span></span></h1>
+          <p class="description">Crio sites e sistemas web que conectam pessoas, processos e dados.</p>
+          <div class="actions">
+            <a class="primary" href="#contato">Falar comigo <svg class="arrow" aria-hidden="true"><use href="#up"/></svg></a>
+            <a class="secondary" href="#projetos">Ver projetos <svg class="arrow" aria-hidden="true"><use href="#down"/></svg></a>
+          </div>
+        </div>
+        <div class="orb" aria-hidden="true">
+          <div class="orbit"></div>
+          <img src="assets/knot.webp" alt="" width="1160" height="1160" fetchpriority="high">
+          <i></i><i></i><i></i><i></i>
+        </div>
+      </div>
+      <ul class="wrap tech" aria-label="Tecnologias que utilizo">
+        <li><span aria-hidden="true">&lt;/&gt;</span> HTML</li>
+        <li><span aria-hidden="true">#</span> CSS</li>
+        <li><span aria-hidden="true">JS</span> JavaScript</li>
+        <li><span aria-hidden="true">ϟ</span> FastAPI</li>
+        <li><span aria-hidden="true">{ }</span> SQLAlchemy</li>
+        <li><span aria-hidden="true">≡</span> SQL</li>
+      </ul>
+    </section>
 
-    <div class="page-transition"><div class="loading-dots"><span></span><span></span><span></span></div></div>
-    <script src="script.js"></script>
-  </body>
+    <section id="servicos" class="wrap section services" tabindex="-1" aria-labelledby="ajuda">
+      <div>
+        <p class="eyebrow">Serviços</p>
+        <h2 id="ajuda">Como posso <br>ajudar<span class="point">?</span></h2>
+        <img class="wave" src="assets/onda.svg" width="640" height="250" alt="">
+      </div>
+      <div class="service-list">
+        <article>
+          <h3><a href="#contato" data-topic="Site responsivo">Sites responsivos <svg class="arrow" aria-hidden="true"><use href="#up"/></svg></a></h3>
+          <p>Uma vitrine para apresentar seu negócio, mostrar o que você oferece e facilitar o primeiro contato pelo celular ou computador.</p>
+        </article>
+        <article>
+          <h3><a href="#contato" data-topic="Sistema web">Sistemas web <svg class="arrow" aria-hidden="true"><use href="#up"/></svg></a></h3>
+          <p>Uma ferramenta sob medida para organizar cadastros, automatizar cálculos e acompanhar a rotina da sua equipe.</p>
+        </article>
+        <article>
+          <h3><a href="#contato" data-topic="Integração">Integrações <svg class="arrow" aria-hidden="true"><use href="#up"/></svg></a></h3>
+          <p>Conecto seu site ao banco de dados e aos serviços que você já usa, para que sua equipe não precise digitar tudo duas vezes.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="projetos" class="wrap section projects" tabindex="-1" aria-labelledby="trabalhos">
+      <p class="eyebrow">Portfólio</p>
+      <h2 id="trabalhos">Projetos em destaque<span class="point">.</span></h2>
+      <article class="work" id="portfolio">
+        <div class="figure">
+          <img class="site" alt="" loading="lazy" width="600" height="360" src="assets/site.svg">
+        </div>
+        <div>
+          <p class="label">Site • HTML, CSS e JavaScript</p>
+          <h3>Portfólio pessoal</h3>
+          <p>Reuni meus serviços e projetos em uma página que funciona no celular e no computador. O formulário preserva a mensagem se o envio falhar.</p>
+          <div class="work-actions">
+            <a class="secondary" href="#contato" data-topic="Portfólio pessoal" aria-label="Falar sobre o projeto Portfólio pessoal">Falar sobre o projeto <svg class="arrow" aria-hidden="true"><use href="#up"/></svg></a>
+            <a class="preview" href="assets/portfolio.png" data-alt="Página inicial anterior do portfólio de João, com fundo preto e o nome em branco."><svg class="arrow" aria-hidden="true"><use href="#zoom"/></svg> Ver versão anterior</a>
+          </div>
+        </div>
+      </article>
+      <article class="work" id="ticket">
+        <div class="figure">
+          <img class="vendas" alt="" loading="lazy" width="600" height="360" src="assets/vendas.svg">
+        </div>
+        <div>
+          <p class="label">Programa • Análise de vendas</p>
+          <h3>Ticket Médio</h3>
+          <p>O programa calcula o valor médio das compras por caixa. No exemplo, três vendas de R$ 10, R$ 20 e R$ 30 dão um ticket médio de R$ 20.</p>
+          <div class="work-actions">
+            <a class="secondary" href="#contato" data-topic="Ticket Médio" aria-label="Falar sobre o projeto Ticket Médio">Falar sobre o projeto <svg class="arrow" aria-hidden="true"><use href="#up"/></svg></a>
+            <a class="preview" href="assets/ticketmedio.png" data-alt="Relatório de dois caixas. Cada um registrou três vendas, R$ 60 no total e ticket médio de R$ 20."><svg class="arrow" aria-hidden="true"><use href="#zoom"/></svg> Ver cálculo original</a>
+          </div>
+        </div>
+      </article>
+      <article class="work" id="biblioteca">
+        <div class="figure">
+          <img class="livro" alt="" loading="lazy" width="600" height="360" src="assets/livro.svg">
+        </div>
+        <div>
+          <p class="label">Sistema • Gestão de acervo</p>
+          <h3>Sistema para Biblioteca</h3>
+          <p>Organizei o cadastro de livros e leitores, os empréstimos e as devoluções em um único menu. Também é possível consultar os empréstimos ativos e os livros mais procurados.</p>
+          <div class="work-actions">
+            <a class="secondary" href="#contato" data-topic="Sistema para Biblioteca" aria-label="Falar sobre o projeto Sistema para Biblioteca">Falar sobre o projeto <svg class="arrow" aria-hidden="true"><use href="#up"/></svg></a>
+            <a class="preview" href="assets/biblioteca.png" data-alt="Menu de biblioteca com cadastro, pesquisa de livros e usuários, empréstimos, renovação e relatórios."><svg class="arrow" aria-hidden="true"><use href="#zoom"/></svg> Ver menu original</a>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <section id="sobre" class="section wrap about" tabindex="-1" aria-labelledby="bio">
+      <div class="frame"><img src="assets/foto-sobre.jpeg" width="899" height="1599" loading="lazy" alt="João Rodrigues ao lado de dois monitores com código e projetos abertos."></div>
+      <div>
+        <p class="eyebrow">Sobre mim</p>
+        <h2 id="bio">Sou o João<span class="point">.</span></h2>
+        <p>Comecei a programar em 2024, em um curso de desenvolvimento de software. Hoje estudo Engenharia de Software. Fora do código, gosto de carros.</p>
+        <p>Meu foco é conectar o que você vê na tela aos dados do sistema. Crio as interfaces com JavaScript e uso FastAPI e SQLAlchemy no servidor.</p>
+        <a class="secondary" href="#contato">Vamos conversar <svg class="arrow" aria-hidden="true"><use href="#up"/></svg></a>
+      </div>
+    </section>
+
+    <section id="contato" class="section contact" tabindex="-1" aria-labelledby="convite">
+      <div class="wrap contact-inner">
+        <div class="contact-copy">
+          <p class="eyebrow">Contato</p>
+          <h2 id="convite">Vamos conversar<span class="point">?</span></h2>
+          <p><span id="contexto">Conte o que você quer criar ou melhorar.</span> Atendo projetos de pequeno e médio porte de forma remota.</p>
+          <a class="email" id="destino" href="mailto:joaoferreiraneto0711@gmail.com">joaoferreiraneto0711@gmail.com</a>
+          <p id="sem-formulario">Envie sua ideia pelo endereço acima ou escolha um canal de contato.</p>
+        </div>
+        <form aria-label="Contato com João" aria-describedby="orientacao" id="contactForm" class="contact-form" data-envio="aplicativo" hidden method="post">
+          <p id="orientacao">Preencha nome, e-mail e mensagem. Você poderá revisar o texto antes de enviá-lo no seu aplicativo de e-mail.</p>
+          <div class="short">
+            <label for="name">Nome</label>
+            <input id="name" name="name" required enterkeyhint="next" autocomplete="name" maxlength="100" aria-describedby="name-error" placeholder="Seu nome">
+            <p class="field-error" id="name-error" aria-live="polite"></p>
+          </div>
+          <div class="short">
+            <label for="email">E-mail para resposta</label>
+            <input id="email" name="email" type="email" inputmode="email" autocapitalize="none" spellcheck="false" required autocomplete="email" enterkeyhint="next" maxlength="254" aria-describedby="email-error" placeholder="voce@exemplo.com">
+            <p class="field-error" id="email-error" aria-live="polite"></p>
+          </div>
+          <div class="wide">
+            <label for="topic">Assunto <span>(opcional)</span></label>
+            <select name="topic" id="topic">
+              <option value="">Escolha um serviço ou projeto</option>
+              <option>Site responsivo</option>
+              <option>Sistema web</option>
+              <option>Integração</option>
+              <option>Portfólio pessoal</option>
+              <option>Ticket Médio</option>
+              <option>Sistema para Biblioteca</option>
+            </select>
+          </div>
+          <div class="wide">
+            <label for="message">Mensagem</label>
+            <textarea id="message" name="message" required minlength="7" maxlength="3000" aria-describedby="tamanho message-error" placeholder="O que você precisa e qual o prazo?"></textarea>
+            <small id="tamanho">De 7 a 3.000 caracteres</small>
+            <p class="field-error" id="message-error" aria-live="polite"></p>
+          </div>
+          <div hidden><label for="website">Deixe vazio</label><input id="website" name="website" tabindex="-1" autocomplete="off"></div>
+          <button class="primary" type="submit">Abrir aplicativo de e-mail</button>
+          <p class="form-message" role="status" aria-live="polite" aria-atomic="true"></p>
+          <div class="form-tools">
+            <button type="button" id="alternativo" hidden>Abrir no e-mail</button>
+            <button type="button" id="copiar">Copiar mensagem</button>
+          </div>
+          <p id="copia-status" role="status"></p>
+          <textarea id="copia-manual" readonly hidden aria-label="Texto para copiar manualmente"></textarea>
+        </form>
+        <div class="social">
+          <p id="externos">Outros canais <span>· abrem em nova aba</span></p>
+          <ul aria-labelledby="externos">
+          <li><a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=joaoferreiraneto0711@gmail.com&amp;su=Contato%20pelo%20site&amp;body=Olá%20João%2C%0A%0AGostaria%20de%20entrar%20em%20contato%20sobre%20um%20projeto." target="_blank" rel="noreferrer noopener" title="Abrir Gmail no navegador para enviar e-mail">Gmail <svg class="arrow" aria-hidden="true"><use href="#up"/></svg></a></li>
+          <li><a href="https://instagram.com/jferreira7.11" target="_blank" rel="noreferrer noopener">Instagram <svg class="arrow" aria-hidden="true"><use href="#up"/></svg></a></li>
+          <li><a href="https://github.com/JoaoDev0711" target="_blank" rel="noreferrer noopener">GitHub <svg class="arrow" aria-hidden="true"><use href="#up"/></svg></a></li>
+          <li><a href="https://www.linkedin.com/in/jo%C3%A3o-rodrigues-205999291/" target="_blank" rel="noreferrer noopener">LinkedIn <svg class="arrow" aria-hidden="true"><use href="#up"/></svg></a></li>
+        </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap"><span>© 2026 João Rodrigues</span><a href="#inicio">Voltar ao topo ↑</a></footer>
+  <dialog id="imagem" aria-labelledby="imagem-titulo">
+    <div class="viewer">
+      <div><h2 id="imagem-titulo">Captura do projeto</h2><button type="button" autofocus>Fechar ×</button></div>
+      <img alt="">
+    </div>
+  </dialog>
+</body>
 </html>
