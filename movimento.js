@@ -4,118 +4,6 @@
   const {sin, cos, PI, min, max} = Math;
   const tau = PI * 2;
 
-  // A mesma curva da arte original, com um tubo em volta da linha central.
-  // O navegador calcula orientação, profundidade e luz na placa gráfica.
-  function knot(canvas) {
-    const gl = canvas.getContext('webgl', {alpha:true, antialias:true, powerPreference:'low-power'});
-    if (!gl) return null;
-    const program = gl.createProgram();
-    function shader(type, source) {
-      const part = gl.createShader(type);
-      gl.shaderSource(part, source);
-      gl.compileShader(part);
-      if (!gl.getShaderParameter(part, gl.COMPILE_STATUS)) throw Error(gl.getShaderInfoLog(part));
-      gl.attachShader(program, part);
-      gl.deleteShader(part);
-    }
-    shader(gl.VERTEX_SHADER, `
-      attribute vec2 angles;
-      uniform vec3 tilt;
-      varying vec3 normal, side;
-      varying float depth, phase;
-
-      mat2 rotation(float a) {
-        float c=cos(a), s=sin(a);
-        return mat2(c,s,-s,c);
-      }
-      vec3 model(vec3 v) {
-        v.xy = rotation(-.38) * v.xy;
-        v.yz = rotation(-.46) * v.yz;
-        return v;
-      }
-      vec3 turn(vec3 v) {
-        v.yz = rotation(tilt.x) * v.yz;
-        v.xz = rotation(tilt.y) * v.xz;
-        v.xy = rotation(tilt.z) * v.xy;
-        return v;
-      }
-      void main() {
-        float a=angles.x, b=angles.y;
-        float r=2.03+.75*cos(3.*a), dr=-2.25*sin(3.*a);
-        vec2 radial=vec2(cos(2.*a),sin(2.*a));
-        vec3 center=model(vec3(r*radial,1.08*sin(3.*a)));
-        vec2 velocity=dr*radial+2.*r*vec2(-radial.y,radial.x);
-        vec3 tangent=normalize(model(vec3(velocity,3.24*cos(3.*a))));
-        vec3 u=normalize(cross(tangent,vec3(0.,0.,1.)));
-        vec3 v=cross(u,tangent);
-        normal=turn(cos(b)*u+sin(b)*v);
-        side=turn(cos(b)*v-sin(b)*u);
-        phase=84.*b+12.*a;
-        vec3 pos=turn(center)+.694*normal;
-        depth=pos.z;
-        gl_Position=vec4(pos.x/3.68,-pos.y/3.68,-pos.z/4.,1.);
-      }`);
-    const derivatives=gl.getExtension('OES_standard_derivatives');
-    shader(gl.FRAGMENT_SHADER, (derivatives?'#extension GL_OES_standard_derivatives : enable\n':'')+`
-      precision highp float;
-      varying vec3 normal, side;
-      varying float depth, phase;
-      float band(float x,float width) {
-        float u=x/width;
-        return exp(-u*u);
-      }
-      void main() {
-        // As nervuras e os reflexos seguem a superfície durante o giro.
-        #ifdef GL_OES_standard_derivatives
-          float detail=1.-smoothstep(1.35,3.9,fwidth(phase));
-        #else
-          float detail=smoothstep(.22,.95,abs(normal.z));
-        #endif
-        vec3 n=normalize(normal+.061*detail*sin(phase)*side);
-        vec3 refl=reflect(vec3(0.,0.,-1.),n);
-        float x=refl.x, y=refl.y, z=refl.z;
-        float a=y+.34*x+.30+.08*z, b=x+.2*z+.63, c=y-.60+.2*z;
-        float ridge=.5+.5*detail*cos(phase);
-        float rim=pow(max(0.,1.-abs(n.z)),3.);
-        float ambient=band(a,.23)+.7*band(b,.19)+.55*band(c,.08);
-        float light=.56*band(a,.052)+.64*band(b,.041)+.83*band(c-.03,.022);
-        float glow=.9*band(z-.3*x+.13,.14)+.7*band(z+.43,.048)+.48*band(x+.83,.09);
-        float lit=(.51+.49*pow(max(0.,ridge),.45))*(.753+.135*depth);
-        float spec=light+.65*rim+.15*pow(max(0.,ridge),6.);
-        vec3 blue=vec3(12.,45.,142.)+ambient*vec3(36.,116.,217.)+glow*vec3(0.,85.,235.);
-        gl_FragColor=vec4(lit*(blue+spec*vec3(232.,244.,250.))/255.,1.);
-      }`);
-    gl.linkProgram(program);
-    if (!gl.getProgramParameter(program,gl.LINK_STATUS)) throw Error(gl.getProgramInfoLog(program));
-    gl.useProgram(program);
-    const rows=256, cols=48, uv=[], faces=[];
-    for (let i=0;i<=rows;i++) {
-      for (let j=0;j<=cols;j++) {
-        uv.push(tau*i/rows,tau*j/cols);
-        if (i===rows || j===cols) continue;
-        const a=i*(cols+1)+j, b=a+cols+1;
-        faces.push(a,b,a+1, b,a+1,b+1);
-      }
-    }
-    function upload(target,data) {
-      gl.bindBuffer(target,gl.createBuffer());
-      gl.bufferData(target,data,gl.STATIC_DRAW);
-    }
-    upload(gl.ARRAY_BUFFER,new Float32Array(uv));
-    upload(gl.ELEMENT_ARRAY_BUFFER,new Uint16Array(faces));
-    const attr=gl.getAttribLocation(program,'angles');
-    gl.enableVertexAttribArray(attr);
-    gl.vertexAttribPointer(attr,2,gl.FLOAT,false,0,0);
-    const tilt=gl.getUniformLocation(program,'tilt');
-    gl.enable(gl.DEPTH_TEST);
-    return (t,x,y) => {
-      gl.viewport(0,0,canvas.width,canvas.height);
-      gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
-      gl.uniform3f(tilt,.27*sin(.71*t)-.19*y,.34*sin(.49*t)+.24*x,.185*t+.07*sin(.8*t));
-      gl.drawElements(gl.TRIANGLES,faces.length,gl.UNSIGNED_SHORT,0);
-    };
-  }
-
   // Desenhos em perspectiva. O espaço de desenho é sempre 600 por 360.
   function illustration(canvas, kind) {
     const ctx=canvas.getContext('2d');
@@ -273,10 +161,8 @@
   const key='joao:pausar';
   let paused=reduced.matches;
   try { paused ||= localStorage.getItem(key)==='sim'; } catch {}
-  let frame=0, last=0, mouseX=0, mouseY=0, x=0, y=0;
+  let frame=0, last=0;
   const items=new Map();
-  const heroBox=document.querySelector('.orb');
-  const coarse=matchMedia('(pointer: coarse)');
 
   function fallback(item) {
     item.canvas.remove();
@@ -286,15 +172,15 @@
   }
 
   function prepare(item) {
-    const {canvas,box,hero}=item;
-    const size=Math.round(min(hero?1040:920,box.clientWidth*min(2,devicePixelRatio*1.4)));
+    const {canvas,box}=item;
+    const size=Math.round(min(920,box.clientWidth*min(2,devicePixelRatio*1.4)));
     if (!size) return;
     if (canvas.width!==size || !item.draw) {
       canvas.width=size;
-      canvas.height=hero?size:Math.round(size*.6);
+      canvas.height=Math.round(size*.6);
     }
     if (!item.draw) {
-      item.draw=hero?knot(canvas):illustration(canvas,box.querySelector('img').className);
+      item.draw=illustration(canvas,box.querySelector('img').className);
       if (!item.draw) return fallback(item);
       box.append(canvas);
     }
@@ -311,19 +197,17 @@
   function render(now) {
     frame=0;
     // Limita o custo em telas de alta frequência e não recupera o tempo em pausa.
-    const interval=items.get(heroBox).visible && !coarse.matches?15:31;
+    const interval=31;
     if (!last || now-last>=interval) {
       const dt=last?min(.075,(now-last)/1000):0;
       last=now;
-      x+=(mouseX-x)*.12;
-      y+=(mouseY-y)*.12;
       for (const item of items.values()) {
         if (!item.visible || item.failed) continue;
         try {
           if (item.dirty) prepare(item);
           if (!item.draw) continue;
           item.time+=dt;
-          item.draw(item.time,x,y);
+          item.draw(item.time);
           item.box.classList.add('animated-art');
         } catch (error) {
           fallback(item);
@@ -342,37 +226,17 @@
     for (const entry of entries) items.get(entry.target).dirty=true;
   });
 
-  for (const box of document.querySelectorAll('.orb,.figure')) {
+  for (const box of document.querySelectorAll('.figure')) {
     const canvas=document.createElement('canvas');
     canvas.setAttribute('aria-hidden','true');
-    const item={box,canvas,time:0,hero:box.matches('.orb'),visible:false,dirty:true};
+    const item={box,canvas,time:0,visible:false,dirty:true};
     items.set(box,item);
-    if (item.hero) {
-      canvas.addEventListener('webglcontextlost',event=>{
-        event.preventDefault();
-        fallback(item);
-        schedule();
-      });
-      canvas.addEventListener('webglcontextrestored',()=>{
-        item.failed=false;
-        item.dirty=true;
-        schedule();
-      });
-    }
     visibility.observe(box);
     resize.observe(box);
   }
 
-  const intro=document.querySelector('.intro');
-  intro.addEventListener('pointermove',event=>{
-    if (paused || event.pointerType!=='mouse') return;
-    const rect=intro.getBoundingClientRect();
-    mouseX=2*(event.clientX-rect.left)/rect.width-1;
-    mouseY=2*(event.clientY-rect.top)/rect.height-1;
-  });
-  intro.addEventListener('pointerleave',()=>{mouseX=mouseY=0;});
-
   function update() {
+    document.documentElement.classList.toggle("paused",paused);
     button.title=paused?'Ativar animações':'Pausar animações';
     button.setAttribute('aria-label',button.title);
     button.classList.toggle('paused',paused);

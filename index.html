@@ -1,11 +1,11 @@
 <!doctype html>
-<html lang="pt-BR">
+<html class="no-nav" lang="pt-BR">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>João Rodrigues | Sites, sistemas web e integrações</title>
   <meta name="description" content="Conheça os projetos de João Rodrigues, desenvolvedor full-stack. Converse sobre um site, um sistema web ou uma integração para seu negócio.">
-  <meta name="theme-color" content="#05080f">
+  <meta name="theme-color" content="#eff2f6">
   <link rel="icon" href="assets/jr.svg" type="image/svg+xml">
   <link rel="stylesheet" href="styles.css">
   <script src="script.js" defer></script>
@@ -18,58 +18,83 @@
     <symbol id="up" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
     <symbol id="down" viewBox="0 0 24 24"><path d="M12 3v17M5 13l7 7 7-7"/></symbol>
     <symbol id="zoom" viewBox="0 0 24 24"><circle cx="10" cy="10" r="6.5"/><path d="m15 15 6 6M7.5 10h5M10 7.5v5"/></symbol>
+    <symbol id="home" viewBox="0 0 24 24"><path d="M3 10 12 3 21 10V20H15V13H9V20H3Z"/></symbol>
+    <symbol id="code" viewBox="0 0 24 24"><path d="m7 7-5 5 5 5M17 7l5 5-5 5M14 4l-4 16"/></symbol>
+    <symbol id="user" viewBox="0 0 24 24"><path d="M4 21v-2a8 6 0 0 1 16 0v2 M16 7a4 4 0 1 1-8 0 4 4 0 0 1 8 0"/></symbol>
+    <symbol id="mail" viewBox="0 0 24 24"><path d="M2 5h20v14H2zM2 6l10 7 10-7"/></symbol>
+    <symbol id="layers" viewBox="0 0 24 24"><path d="M12 3 22 8 12 13 2 8ZM2 12l10 5 10-5M2 16l10 5 10-5"/></symbol>
+    <symbol id="go" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></symbol>
+    <symbol id="find" viewBox="0 0 24 24"><path d="M17 10A7 7 0 1 1 3 10a7 7 0 1 1 14 0Zm-2 5 6 6"/></symbol>
+    <symbol id="menu" viewBox="0 0 24 24"><path d="M3 7h18M3 16h18"/></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="M5 5l14 14M5 19 19 5"/></symbol>
   </svg>
   <header class="site-header">
-    <div class="wrap bar">
-      <a class="logo" href="#inicio" aria-label="João.dev, início"><svg class="mark" aria-hidden="true" viewBox="0 0 52 38" fill="currentColor"><path d="M16 0h11L14 29Q10 38 0 37l4-10q3 0 4-4Z"/><path d="M30 0h13q12 0 7 12-3 9-11 10l5 15H33l-5-16-7 16H11zm7 9-3 6h4q4 0 4-4 0-2-5-2"/></svg>João<span>.dev</span></a>
-      <div class="controls">
-        <button class="motion" type="button" hidden aria-label="Pausar animações" title="Pausar animações">
+    <a class="logo" href="#inicio" aria-label="João.dev, início"><svg class="mark" aria-hidden="true" viewBox="0 0 52 38" fill="currentColor"><path d="M16 0h11L14 29Q10 38 0 37l4-10q3 0 4-4Z"/><path d="M30 0h13q12 0 7 12-3 9-11 10l5 15H33l-5-16-7 16H11zm7 9-3 6h4q4 0 4-4 0-2-5-2"/></svg>João.dev</a>
+    <button class="motion" type="button" hidden aria-label="Pausar animações" title="Pausar animações">
           <svg aria-hidden="true" viewBox="0 0 24 24"><path class="pause" d="M6 4h4v16H6zM14 4h4v16h-4z"/><path class="play" d="M6 3l14 9-14 9z"/></svg>
         </button>
-        <a class="talk" href="#contato">Contato <svg class="arrow" aria-hidden="true"><use href="#up"/></svg></a>
-      </div>
-      <button class="menu" type="button" aria-label="Abrir menu" aria-controls="links" aria-expanded="false" hidden><span></span><span></span></button>
-      <nav id="links" aria-label="Navegação principal">
-        <a href="#inicio" aria-current="location">Início</a>
-        <a href="#servicos">Serviços</a>
-        <a href="#projetos">Projetos</a>
-        <a href="#sobre">Sobre</a>
-      </nav>
-    </div>
+    <button type="button" class="menu glass" aria-label="Abrir menu" aria-controls="rail" aria-expanded="false" hidden><svg class="arrow" aria-hidden="true"><use href="#menu"/></svg></button>
   </header>
-  <main id="conteudo" tabindex="-1">
-    <section id="inicio" tabindex="-1" aria-labelledby="nome">
-      <div class="wrap intro">
-        <div class="lead">
-          <p class="eyebrow">Desenvolvedor full-stack</p>
-          <h1 id="nome">João <span>Rodrigues<span class="point">.</span></span></h1>
-          <p class="description">Crio sites e sistemas web que conectam pessoas, processos e dados.</p>
-          <div class="actions">
-            <a class="primary" href="#contato">Falar comigo <svg class="arrow" aria-hidden="true"><use href="#up"/></svg></a>
-            <a class="secondary" href="#projetos">Ver projetos <svg class="arrow" aria-hidden="true"><use href="#down"/></svg></a>
-          </div>
-        </div>
-        <div class="orb" aria-hidden="true">
-          <div class="orbit"></div>
-          <img src="assets/knot.webp" alt="" width="1160" height="1160" fetchpriority="high">
-          <i></i><i></i><i></i><i></i>
-        </div>
+  <div class="shade" hidden></div>
+  <div role="complementary" class="rail glass" id="rail" aria-label="Menu do portfólio">
+    <button class="toggle" aria-controls="rail-body" aria-label="Expandir menu" aria-expanded="false" hidden><svg class="arrow" aria-hidden="true"><use href="#go"/></svg></button>
+    <div id="rail-body">
+      <div class="rail-head">
+        <a class="badge" href="#inicio" aria-label="João.dev, início"><svg class="mark" aria-hidden="true" viewBox="0 0 52 38" fill="currentColor"><path d="M16 0h11L14 29Q10 38 0 37l4-10q3 0 4-4Z"/><path d="M30 0h13q12 0 7 12-3 9-11 10l5 15H33l-5-16-7 16H11zm7 9-3 6h4q4 0 4-4 0-2-5-2"/></svg></a>
+        <div class="wide-only"><b>João.dev</b><small>Portfólio pessoal</small></div>
+        <button type="button" class="close" aria-label="Fechar menu" hidden><svg class="arrow" aria-hidden="true"><use href="#close"/></svg></button>
       </div>
-      <ul class="wrap tech" aria-label="Tecnologias que utilizo">
-        <li><span aria-hidden="true">&lt;/&gt;</span> HTML</li>
-        <li><span aria-hidden="true">#</span> CSS</li>
-        <li><span aria-hidden="true">JS</span> JavaScript</li>
-        <li><span aria-hidden="true">ϟ</span> FastAPI</li>
-        <li><span aria-hidden="true">{ }</span> SQLAlchemy</li>
-        <li><span aria-hidden="true">≡</span> SQL</li>
-      </ul>
+      <div class="search" hidden>
+        <button class="find" data-tip="Buscar" aria-label="Buscar no site"><svg class="arrow" aria-hidden="true"><use href="#find"/></svg></button>
+        <input class="wide-only" type="search" id="query" autocomplete="off" placeholder="Buscar no site" aria-label="Buscar no site">
+        <kbd class="wide-only">Ctrl K</kbd>
+      </div>
+      <div class="rule"></div>
+      <nav id="links" aria-label="Navegação principal">
+        <small class="wide-only">Navegação</small>
+        <a class="item" data-tip="Início" href="#inicio" aria-label="Início"><svg class="arrow" aria-hidden="true"><use href="#home"/></svg><span>Início</span></a>
+        <a class="item" data-tip="Serviços" href="#servicos" aria-label="Serviços"><svg class="arrow" aria-hidden="true"><use href="#code"/></svg><span>Serviços</span></a>
+        <div class="project-row">
+          <a class="item" data-tip="Projetos" href="#projetos" aria-label="Projetos"><svg class="arrow" aria-hidden="true"><use href="#layers"/></svg><span>Projetos</span></a>
+          <button class="branch wide-only" type="button" aria-expanded="true" aria-controls="sub" aria-label="Alternar lista de projetos" hidden><svg class="arrow" aria-hidden="true"><use href="#go"/></svg></button>
+        </div>
+        <div class="wide-only" id="sub">
+          <a href="#portfolio">Portfólio pessoal</a>
+          <a href="#ticket">Ticket Médio</a>
+          <a href="#biblioteca">Sistema para Biblioteca</a>
+        </div>
+        <a class="item" data-tip="Sobre" href="#sobre" aria-label="Sobre"><svg class="arrow" aria-hidden="true"><use href="#user"/></svg><span>Sobre</span></a>
+        <a class="item" data-tip="Contato" href="#contato" aria-label="Contato"><svg class="arrow" aria-hidden="true"><use href="#mail"/></svg><span>Contato</span></a>
+      </nav>
+      <div id="results" hidden><small>Resultados</small><div></div><p role="status"></p></div>
+      <div class="rule"></div>
+      <a href="#sobre" class="profile" data-tip="João Rodrigues">
+        <span class="avatar"><img src="assets/foto-sobre.jpeg" alt="Sobre mim"></span>
+        <span class="wide-only"><b>João Rodrigues</b> <small>Desenvolvedor full-stack</small></span>
+      </a>
+    </div>
+  </div>
+  <main id="conteudo" tabindex="-1">
+    <section id="inicio" class="hero" tabindex="-1" aria-labelledby="nome">
+      <div class="panorama">
+        <img src="assets/box07.jpg" fetchpriority="high" alt="Carro esportivo preto visto de perfil à luz do dia.">
+      </div>
+      <div class="lead">
+        <p class="eyebrow">Desenvolvedor full-stack</p>
+        <h1 id="nome">João <span>Rodrigues</span></h1>
+        <p class="description">Crio sites e sistemas web. Fora do código, minha paixão são os carros.</p>
+      </div>
+      <div class="actions glass">
+        <a class="primary" href="#contato">Falar comigo <svg class="arrow" aria-hidden="true"><use href="#up"/></svg></a>
+        <a class="secondary" href="#projetos">Ver projetos <svg class="arrow" aria-hidden="true"><use href="#down"/></svg></a>
+      </div>
+      <a class="compass glass" href="#servicos" aria-label="Ir para Serviços"><svg class="arrow" aria-hidden="true"><use href="#down"/></svg></a>
     </section>
 
     <section id="servicos" class="wrap section services" tabindex="-1" aria-labelledby="ajuda">
       <div>
         <p class="eyebrow">Serviços</p>
         <h2 id="ajuda">Como posso <br>ajudar<span class="point">?</span></h2>
-        <img class="wave" src="assets/onda.svg" width="640" height="250" alt="">
       </div>
       <div class="service-list">
         <article>
@@ -90,7 +115,7 @@
     <section id="projetos" class="wrap section projects" tabindex="-1" aria-labelledby="trabalhos">
       <p class="eyebrow">Portfólio</p>
       <h2 id="trabalhos">Projetos em destaque<span class="point">.</span></h2>
-      <article class="work" id="portfolio">
+      <article class="work" tabindex="-1" id="portfolio">
         <div class="figure">
           <img class="site" alt="" loading="lazy" width="600" height="360" src="assets/site.svg">
         </div>
@@ -104,7 +129,7 @@
           </div>
         </div>
       </article>
-      <article class="work" id="ticket">
+      <article class="work" tabindex="-1" id="ticket">
         <div class="figure">
           <img class="vendas" alt="" loading="lazy" width="600" height="360" src="assets/vendas.svg">
         </div>
@@ -118,7 +143,7 @@
           </div>
         </div>
       </article>
-      <article class="work" id="biblioteca">
+      <article class="work" tabindex="-1" id="biblioteca">
         <div class="figure">
           <img class="livro" alt="" loading="lazy" width="600" height="360" src="assets/livro.svg">
         </div>
@@ -139,8 +164,9 @@
       <div>
         <p class="eyebrow">Sobre mim</p>
         <h2 id="bio">Sou o João<span class="point">.</span></h2>
-        <p>Comecei a programar em 2024, em um curso de desenvolvimento de software. Hoje estudo Engenharia de Software. Fora do código, gosto de carros.</p>
-        <p>Meu foco é conectar o que você vê na tela aos dados do sistema. Crio as interfaces com JavaScript e uso FastAPI e SQLAlchemy no servidor.</p>
+        <p>Comecei a programar em 2024, em um curso de desenvolvimento de software. Hoje estudo Engenharia de Software.</p>
+        <p>Gosto de observar as linhas dos carros e a posição de cada comando. É o mesmo cuidado que levo para uma interface.</p>
+        <p>Crio as interfaces com JavaScript e uso FastAPI e SQLAlchemy no servidor.</p>
         <a class="secondary" href="#contato">Vamos conversar <svg class="arrow" aria-hidden="true"><use href="#up"/></svg></a>
       </div>
     </section>
@@ -206,7 +232,7 @@
       </div>
     </section>
   </main>
-  <footer class="wrap"><span>© 2026 João Rodrigues</span><a href="#inicio">Voltar ao topo ↑</a></footer>
+  <footer class="wrap"><span>© 2026 João Rodrigues</span><a href="https://unsplash.com/photos/a-black-sports-car-6yTAcRpWiYY" target="_blank" rel="noopener noreferrer">Foto do carro · @timmeyer ↗</a><a href="#inicio">Voltar ao topo ↑</a></footer>
   <dialog id="imagem" aria-labelledby="imagem-titulo">
     <div class="viewer">
       <div><h2 id="imagem-titulo">Captura do projeto</h2><button type="button" autofocus>Fechar ×</button></div>
